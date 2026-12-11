@@ -8,7 +8,10 @@ class OpenShiftClientFactory(
     private val logger: Logger
 ) {
 
-    fun create(): OpenShiftClient {
+    private val kubeconfig = Fabric8Kubeconfig(logger)
+
+    suspend fun create(): OpenShiftClient {
+        kubeconfig.apply()
         return try {
             KubernetesClientBuilder().build().adapt(OpenShiftClient::class.java)
         } catch (e: Exception) {
